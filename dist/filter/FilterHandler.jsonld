@@ -1,0 +1,45 @@
+{
+  "@context": [
+    "https://linkedsoftwaredependencies.org/bundles/npm/@solidlab/derived-resources-component/^1.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/asynchronous-handlers/^1.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^8.0.0/components/context.jsonld"
+  ],
+  "@id": "npmd:@solidlab/derived-resources-component",
+  "components": [
+    {
+      "@id": "derived:dist/filter/FilterHandler.jsonld#FilterHandler",
+      "@type": "AbstractClass",
+      "requireElement": "FilterHandler",
+      "extends": [
+        {
+          "@type": "GenericComponentExtension",
+          "component": "ah:dist/AsyncHandler.jsonld#AsyncHandler",
+          "genericTypeInstances": [
+            "derived:dist/filter/FilterHandler.jsonld#FilterHandlerInput",
+            "css:dist/http/representation/Representation.jsonld#Representation"
+          ]
+        }
+      ],
+      "comment": "Applies a filter to a dataset to generate a derived resource representation.",
+      "parameters": [],
+      "constructorArguments": []
+    },
+    {
+      "@id": "derived:dist/filter/FilterHandler.jsonld#FilterHandlerInput",
+      "@type": "AbstractClass",
+      "requireElement": "FilterHandlerInput",
+      "parameters": [],
+      "memberFields": [
+        {
+          "@id": "derived:dist/filter/FilterHandler.jsonld#FilterHandlerInput__member_config",
+          "memberFieldName": "config"
+        },
+        {
+          "@id": "derived:dist/filter/FilterHandler.jsonld#FilterHandlerInput__member_representations",
+          "memberFieldName": "representations"
+        }
+      ],
+      "constructorArguments": []
+    }
+  ]
+}

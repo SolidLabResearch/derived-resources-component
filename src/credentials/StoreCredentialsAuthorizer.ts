@@ -1,5 +1,6 @@
 import type { AuthorizerInput } from '@solid/community-server';
 import { Authorizer } from '@solid/community-server';
+import { isResourceIdentifier } from '../QueryResourceIdentifier';
 import type { CredentialsStorage } from './CredentialsStorage';
 
 /**
@@ -15,8 +16,10 @@ export class StoreCredentialsAuthorizer extends Authorizer {
   }
 
   public async handle(input: AuthorizerInput): Promise<void> {
-    const requested = new Set(input.requestedModes.keys());
-    for (const identifier of requested) {
+    for (const identifier of input.requestedModes.keys()) {
+      if (!isResourceIdentifier(identifier)) {
+        throw new TypeError('Unexpected requested mode key: expected ResourceIdentifier.');
+      }
       await this.storage.set(identifier, input.credentials);
     }
   }

@@ -1,18 +1,9 @@
 {
   "@context": [
-    "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^7.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^8.0.0/components/context.jsonld",
     "https://linkedsoftwaredependencies.org/bundles/npm/@solidlab/derived-resources-component/^1.0.0/components/context.jsonld"
   ],
   "@graph": [
-    {
-      "comment": "A second converting store to put in front of our new store.",
-      "@id": "urn:solid-server:derived:RepresentationConvertingStore",
-      "@type": "RepresentationConvertingStore",
-      "metadataStrategy": { "@id": "urn:solid-server:default:MetadataStrategy" },
-      "options_inConverter": { "@id": "urn:solid-server:default:RepresentationConverter" },
-      "options_outConverter": { "@id": "urn:solid-server:default:UiEnabledConverter" },
-      "source": { "@id": "urn:solid-server:derived:DerivedResourceStore" }
-    },
     {
       "comment": "The store responsible for generating derived resources.",
       "@id": "urn:solid-server:derived:DerivedResourceStore",
@@ -28,7 +19,7 @@
       "overrideInstance": { "@id": "urn:solid-server:default:ResourceStore_Locking" },
       "overrideParameters": {
         "@type": "LockingResourceStore",
-        "source": { "@id": "urn:solid-server:derived:RepresentationConvertingStore" }
+        "source": { "@id": "urn:solid-server:derived:DerivedResourceStore" }
       }
     }
   ]
